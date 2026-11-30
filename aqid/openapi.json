@@ -9880,8 +9880,8 @@
                     }
                   },
                   "photo_id": {
-                    "summary": "Photo ID",
-                    "description": "Expanded response: Photo ID check type\n",
+                    "summary": "Photo ID verification",
+                    "description": "Expanded response: Photo ID verification check type\n",
                     "value": {
                       "object": "check",
                       "id": 82342,
@@ -24944,11 +24944,11 @@
         "title": "Check Response",
         "anyOf": [
           {
-            "title": "Photo ID",
+            "title": "Photo ID verification",
             "$ref": "#/components/schemas/Response"
           },
           {
-            "title": "Identity",
+            "title": "Identity report",
             "description": "Identity checks are backed by more than one provider and the shapes have\nnothing in common, so `provider` identifies which one produced the\nresponse. A check carries one, so exactly one of these applies.\n",
             "oneOf": [
               {
@@ -24991,14 +24991,31 @@
               "credit",
               "criminal_record",
               "dummy",
+              "employment_referencing",
               "hscni_access_ni",
               "identity",
               "nhs_esr",
               "photo_id",
               "reference",
               "thorntons_onboarding",
-              "video"
-            ]
+              "video",
+              "watchlist"
+            ],
+            "x-enumDescriptions": {
+              "banking_information": "Source of funds",
+              "credit": "Credit report",
+              "criminal_record": "Disclosure",
+              "dummy": "Dummy",
+              "employment_referencing": "Employment verification",
+              "hscni_access_ni": "AccessNI criminal record",
+              "identity": "Identity report",
+              "nhs_esr": "Professional registration",
+              "photo_id": "Photo ID verification",
+              "reference": "Employment history",
+              "thorntons_onboarding": "Client on-boarding",
+              "video": "Face capture",
+              "watchlist": "Watchlist"
+            }
           },
           "record": {
             "readOnly": true,
@@ -25202,7 +25219,7 @@
         ]
       },
       "CriminalRecord": {
-        "title": "Criminal record",
+        "title": "Disclosure",
         "allOf": [
           {
             "$ref": "#/components/schemas/Check"
@@ -25404,7 +25421,7 @@
         }
       },
       "Thorntons": {
-        "title": "Thorntons Onboarding",
+        "title": "Client on-boarding",
         "allOf": [
           {
             "$ref": "#/components/schemas/Check"
@@ -25421,7 +25438,7 @@
         ]
       },
       "HscniAccessNi": {
-        "title": "HSCNI Access NI",
+        "title": "AccessNI criminal record",
         "allOf": [
           {
             "$ref": "#/components/schemas/Check"
@@ -25563,7 +25580,7 @@
         ]
       },
       "NhsEsr": {
-        "title": "NHS ESR",
+        "title": "Professional registration",
         "allOf": [
           {
             "$ref": "#/components/schemas/Check"
@@ -25614,7 +25631,7 @@
         }
       },
       "Onfido": {
-        "title": "Photo ID",
+        "title": "Photo ID verification",
         "allOf": [
           {
             "$ref": "#/components/schemas/Check"
@@ -25794,7 +25811,7 @@
         }
       },
       "EmploymentReferencing": {
-        "title": "Employment referencing",
+        "title": "Employment verification",
         "allOf": [
           {
             "$ref": "#/components/schemas/Check"
@@ -25996,7 +26013,7 @@
         }
       },
       "TrueLayer": {
-        "title": "Banking information",
+        "title": "Source of funds",
         "allOf": [
           {
             "$ref": "#/components/schemas/Check"

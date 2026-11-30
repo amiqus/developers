@@ -17999,6 +17999,9 @@
                     {
                       "object": "available_step",
                       "type": "check.identity",
+                      "subject_types": [
+                        "client"
+                      ],
                       "costs": [
                         1
                       ]
@@ -18006,6 +18009,9 @@
                     {
                       "object": "available_step",
                       "type": "check.photo_id",
+                      "subject_types": [
+                        "client"
+                      ],
                       "costs": [
                         1,
                         2,
@@ -18016,6 +18022,10 @@
                     {
                       "object": "available_step",
                       "type": "check.watchlist",
+                      "subject_types": [
+                        "client",
+                        "organisation"
+                      ],
                       "costs": [
                         2,
                         3,
@@ -18025,6 +18035,9 @@
                     {
                       "object": "available_step",
                       "type": "document.request",
+                      "subject_types": [
+                        "client"
+                      ],
                       "costs": [
                         0
                       ]
@@ -18032,6 +18045,9 @@
                     {
                       "object": "available_step",
                       "type": "document.transfer",
+                      "subject_types": [
+                        "client"
+                      ],
                       "costs": [
                         0
                       ]
@@ -29971,6 +29987,20 @@
           },
           "type": {
             "type": "string"
+          },
+          "subject_types": {
+            "description": "The record subject types this step can be used for, based on what is active for your team.\n",
+            "type": "array",
+            "readOnly": true,
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "client",
+                "organisation"
+              ]
+            }
           }
         }
       },

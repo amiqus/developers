@@ -160,7 +160,7 @@ body {
 .nav-dropdown:hover .nav-dropdown__trigger,
 .nav-dropdown.is-open .nav-dropdown__trigger,
 .nav-dropdown__trigger.is-active {
-    color: var(--amiqus-brand, #00ad09);
+    color: var(--amiqus-brand, #017609);
 }
 
 .nav-dropdown__chevron {
@@ -208,12 +208,12 @@ body {
 
 .nav-dropdown__menu a:hover,
 .nav-dropdown__menu a:focus-visible {
-    color: var(--amiqus-brand, #00ad09);
+    color: var(--amiqus-brand, #017609);
     background-color: var(--amiqus-menu-hover-bg, rgba(142, 150, 170, 0.14));
 }
 
 .nav-dropdown__menu a.is-active {
-    color: var(--amiqus-brand, #00ad09);
+    color: var(--amiqus-brand, #017609);
 }
 
 .nav-hamburger {
@@ -302,7 +302,7 @@ body {
 }
 
 .nav-screen__group.is-open .nav-screen__group-button {
-    color: var(--amiqus-brand, #00ad09);
+    color: var(--amiqus-brand, #017609);
 }
 
 .nav-screen__group-icon {
@@ -345,7 +345,7 @@ body {
 .nav-screen__menu a:hover,
 .nav-screen__menu a:focus-visible,
 .nav-screen__menu a.is-active {
-    color: var(--amiqus-brand, #00ad09);
+    color: var(--amiqus-brand, #017609);
 }
 
 @media (max-width: 767px) {

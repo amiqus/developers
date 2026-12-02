@@ -19,8 +19,8 @@
  * non-dark-mode appearance. Do not add a dark-mode override block here.
  */
 :root {
-    --amiqus-brand: #00ad09;
-    --amiqus-brand-hover: #018a00;
+    --amiqus-brand: #017609;        /* green/500 */
+    --amiqus-brand-hover: #06580d;  /* green/600 */
     --amiqus-font-family: 'Source Sans 3', 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;
     /* Redoc-side values that match VitePress's own rather than genuinely shared
        inputs: 64px and 24px are vars.css's --vp-nav-height and

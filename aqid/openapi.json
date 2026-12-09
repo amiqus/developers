@@ -7494,7 +7494,7 @@
                     "properties": {
                       "steps": {
                         "items": {
-                          "$ref": "#/components/schemas/OrganisationRecordStepsWrite"
+                          "$ref": "#/components/schemas/OrganisationRecordStepsBulkWrite"
                         }
                       }
                     }
@@ -28238,6 +28238,25 @@
       },
       "OrganisationRecordStepsWrite": {
         "title": "Organisation Record Steps",
+        "anyOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Step"
+              },
+              {
+                "$ref": "#/components/schemas/Watchlist"
+              },
+              {
+                "$ref": "#/components/schemas/OrganisationWatchlist"
+              }
+            ]
+          }
+        ]
+      },
+      "OrganisationRecordStepsBulkWrite": {
+        "title": "Organisation Record Steps",
+        "description": "The steps that can be used when creating organisation records in bulk.",
         "anyOf": [
           {
             "allOf": [

@@ -7378,7 +7378,24 @@
             "$ref": "#/components/responses/403"
           },
           "422": {
-            "$ref": "#/components/responses/422"
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/schema"
+                },
+                "examples": {
+                  "default": {
+                    "summary": "Validation error",
+                    "value": {
+                      "errors": [
+                        "At least one property is required"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -7412,18 +7429,23 @@
                   }
                 ]
               },
-              "example": {
-                "organisation": 4321,
-                "steps": [
-                  {
-                    "type": "check.watchlist",
-                    "preferences": {
-                      "monitor": 1,
-                      "search_profile": "sanctions_media",
-                      "all_entity_types": false
-                    }
+              "examples": {
+                "default": {
+                  "summary": "Watchlist step",
+                  "value": {
+                    "organisation": 4321,
+                    "steps": [
+                      {
+                        "type": "check.watchlist",
+                        "preferences": {
+                          "monitor": 1,
+                          "search_profile": "sanctions_media",
+                          "all_entity_types": false
+                        }
+                      }
+                    ]
                   }
-                ]
+                }
               }
             }
           }

@@ -68,6 +68,9 @@
       "name": "Organisation Records"
     },
     {
+      "name": "Assignments"
+    },
+    {
       "name": "Documents"
     },
     {
@@ -20872,6 +20875,785 @@
         ]
       }
     },
+    "/assignments": {
+      "get": {
+        "summary": "List all assignments",
+        "description": "Returns a paginated list of assignments across all assignable entities. Only assignments on entities you can view are returned.\n\nFilter by `entity_type` and `entity_id` to list the assignments on a single entity, or by `assignee_type` and `assignee_id` to list everything a single assignee is assigned to. Filters can be combined, for example `entity_type=case` with `assignee_type=team_member` and `assignee_id` to list one team member's case assignments.\n\nReturns an empty list when no assignments match.\n",
+        "operationId": "get-assignments",
+        "security": [
+          {
+            "personal_token": []
+          },
+          {
+            "oauth": []
+          }
+        ],
+        "tags": [
+          "Assignments"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id"
+              ],
+              "x-enumDescriptions": {
+                "id": "Assignment ID"
+              },
+              "default": "id"
+            },
+            "description": "Sort results by assignment ID. Assignment IDs increase in the order assignments are created. Defaults to `id`."
+          },
+          {
+            "$ref": "#/components/parameters/order_by"
+          },
+          {
+            "name": "entity_type",
+            "description": "Filter assignments by entity type. More than one entity type can be supplied as a comma-separated list, returning assignments on any of them.\n\nRequired when `entity_id` is supplied, and must then be a single entity type.\n",
+            "in": "query",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/AssignmentEntityType"
+              }
+            },
+            "examples": {
+              "one": {
+                "value": [
+                  "case"
+                ],
+                "summary": "Filter by a single entity type."
+              },
+              "multiple": {
+                "value": [
+                  "client",
+                  "record"
+                ],
+                "summary": "Filter by multiple entity types."
+              }
+            }
+          },
+          {
+            "name": "entity_id",
+            "description": "Filter assignments by entity ID. Must be used together with a single `entity_type`.",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "assignee_type",
+            "description": "Filter assignments by assignee type. Required when `assignee_id` is supplied.",
+            "in": "query",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/AssigneeType"
+              }
+            }
+          },
+          {
+            "name": "assignee_id",
+            "description": "Filter assignments by assignee ID. Must be used together with `assignee_type`. For a `team_member` assignee, this is the team member's user ID.",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "assignee"
+                ]
+              }
+            },
+            "description": "Expand `assignee` to return the full team member instead of its type and ID."
+          },
+          {
+            "name": "start_date",
+            "description": "Filter assignments created from the given date, inclusive.\n\nAssignments with a `null` created date are excluded when this filter is used.\n",
+            "allowReserved": true,
+            "example": "2026-09-01T00:00:00Z",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "end_date",
+            "description": "Filter assignments created until the given date, inclusive.\n\nAssignments with a `null` created date are excluded when this filter is used.\n",
+            "allowReserved": true,
+            "example": "2026-09-30T23:59:59Z",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginatedList"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/Assignment"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "examples": {
+                  "default": {
+                    "summary": "Assignments",
+                    "value": {
+                      "object": "paginated_list",
+                      "data": [
+                        {
+                          "object": "assignment",
+                          "id": 34535,
+                          "entity": {
+                            "id": 1503,
+                            "type": "client"
+                          },
+                          "assignee": {
+                            "id": 121,
+                            "type": "team_member"
+                          },
+                          "created_at": null
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 34538,
+                          "entity": {
+                            "id": 8820,
+                            "type": "record"
+                          },
+                          "assignee": {
+                            "id": 472,
+                            "type": "team_member"
+                          },
+                          "created_at": null
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 41207,
+                          "entity": {
+                            "id": 233,
+                            "type": "organisation"
+                          },
+                          "assignee": {
+                            "id": 187,
+                            "type": "team_member"
+                          },
+                          "created_at": "2026-09-23T15:41:07Z"
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 41211,
+                          "entity": {
+                            "id": 67,
+                            "type": "case"
+                          },
+                          "assignee": {
+                            "id": 187,
+                            "type": "team_member"
+                          },
+                          "created_at": "2026-09-24T10:12:00Z"
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 41216,
+                          "entity": {
+                            "id": 67,
+                            "type": "case"
+                          },
+                          "assignee": {
+                            "id": 472,
+                            "type": "team_member"
+                          },
+                          "created_at": "2026-09-25T08:30:45Z"
+                        }
+                      ],
+                      "total": 5,
+                      "count": 5,
+                      "limit": 25,
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "links": null
+                    }
+                  },
+                  "entity": {
+                    "summary": "Assignments on a single case",
+                    "value": {
+                      "object": "paginated_list",
+                      "data": [
+                        {
+                          "object": "assignment",
+                          "id": 41211,
+                          "entity": {
+                            "id": 67,
+                            "type": "case"
+                          },
+                          "assignee": {
+                            "id": 187,
+                            "type": "team_member"
+                          },
+                          "created_at": "2026-09-24T10:12:00Z"
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 41216,
+                          "entity": {
+                            "id": 67,
+                            "type": "case"
+                          },
+                          "assignee": {
+                            "id": 472,
+                            "type": "team_member"
+                          },
+                          "created_at": "2026-09-25T08:30:45Z"
+                        }
+                      ],
+                      "total": 2,
+                      "count": 2,
+                      "limit": 25,
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "links": null
+                    }
+                  },
+                  "assignee": {
+                    "summary": "Assignments for a single team member",
+                    "value": {
+                      "object": "paginated_list",
+                      "data": [
+                        {
+                          "object": "assignment",
+                          "id": 41207,
+                          "entity": {
+                            "id": 233,
+                            "type": "organisation"
+                          },
+                          "assignee": {
+                            "id": 187,
+                            "type": "team_member"
+                          },
+                          "created_at": "2026-09-23T15:41:07Z"
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 41211,
+                          "entity": {
+                            "id": 67,
+                            "type": "case"
+                          },
+                          "assignee": {
+                            "id": 187,
+                            "type": "team_member"
+                          },
+                          "created_at": "2026-09-24T10:12:00Z"
+                        }
+                      ],
+                      "total": 2,
+                      "count": 2,
+                      "limit": 25,
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "links": null
+                    }
+                  },
+                  "assignee_expanded": {
+                    "summary": "Assignee expanded",
+                    "value": {
+                      "object": "paginated_list",
+                      "data": [
+                        {
+                          "object": "assignment",
+                          "id": 34535,
+                          "entity": {
+                            "id": 1503,
+                            "type": "client"
+                          },
+                          "assignee": {
+                            "object": "team_member",
+                            "id": 121,
+                            "name": "Lorraine Baines",
+                            "email": "lorraine@example.com",
+                            "role": "owner"
+                          },
+                          "created_at": null
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 34538,
+                          "entity": {
+                            "id": 8820,
+                            "type": "record"
+                          },
+                          "assignee": {
+                            "object": "team_member",
+                            "id": 472,
+                            "name": "Dennis Jones",
+                            "email": "dennis@example.com",
+                            "role": "member"
+                          },
+                          "created_at": null
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 41207,
+                          "entity": {
+                            "id": 233,
+                            "type": "organisation"
+                          },
+                          "assignee": {
+                            "object": "team_member",
+                            "id": 187,
+                            "name": "Ross Green",
+                            "email": "ross.green@example.com",
+                            "role": "member"
+                          },
+                          "created_at": "2026-09-23T15:41:07Z"
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 41211,
+                          "entity": {
+                            "id": 67,
+                            "type": "case"
+                          },
+                          "assignee": {
+                            "object": "team_member",
+                            "id": 187,
+                            "name": "Ross Green",
+                            "email": "ross.green@example.com",
+                            "role": "member"
+                          },
+                          "created_at": "2026-09-24T10:12:00Z"
+                        },
+                        {
+                          "object": "assignment",
+                          "id": 41216,
+                          "entity": {
+                            "id": 67,
+                            "type": "case"
+                          },
+                          "assignee": {
+                            "object": "team_member",
+                            "id": 472,
+                            "name": "Dennis Jones",
+                            "email": "dennis@example.com",
+                            "role": "member"
+                          },
+                          "created_at": "2026-09-25T08:30:45Z"
+                        }
+                      ],
+                      "total": 5,
+                      "count": 5,
+                      "limit": 25,
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "links": null
+                    }
+                  },
+                  "no_assignments_returned": {
+                    "summary": "No assignments returned",
+                    "value": {
+                      "object": "paginated_list",
+                      "data": [],
+                      "total": 0,
+                      "count": 0,
+                      "limit": 25,
+                      "current_page": 1,
+                      "total_pages": 1,
+                      "links": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell + Curl",
+            "source": "curl --request GET \\\n  --url 'https://id.amiqus.co/api/v2/assignments?page=INTEGER_VALUE&limit=INTEGER_VALUE&sort_by=STRING_VALUE&order_by=STRING_VALUE&entity_type=case&entity_id=INTEGER_VALUE&assignee_type=ARRAY_VALUE&assignee_id=INTEGER_VALUE&expand=ARRAY_VALUE&start_date=2026-09-01T00%3A00%3A00Z&end_date=2026-09-30T23%3A59%3A59Z' \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN'"
+          },
+          {
+            "lang": "Node + Request",
+            "source": "const request = require('request');\n\nconst options = {\n  method: 'GET',\n  url: 'https://id.amiqus.co/api/v2/assignments',\n  qs: {\n    page: 'INTEGER_VALUE',\n    limit: 'INTEGER_VALUE',\n    sort_by: 'STRING_VALUE',\n    order_by: 'STRING_VALUE',\n    entity_type: 'case',\n    entity_id: 'INTEGER_VALUE',\n    assignee_type: 'ARRAY_VALUE',\n    assignee_id: 'INTEGER_VALUE',\n    expand: 'ARRAY_VALUE',\n    start_date: '2026-09-01T00:00:00Z',\n    end_date: '2026-09-30T23:59:59Z'\n  },\n  headers: {Authorization: 'Bearer REPLACE_BEARER_TOKEN'}\n};\n\nrequest(options, function (error, response, body) {\n  if (error) throw new Error(error);\n\n  console.log(body);\n});\n"
+          },
+          {
+            "lang": "Javascript + Xhr",
+            "source": "const data = null;\n\nconst xhr = new XMLHttpRequest();\nxhr.withCredentials = true;\n\nxhr.addEventListener(\"readystatechange\", function () {\n  if (this.readyState === this.DONE) {\n    console.log(this.responseText);\n  }\n});\n\nxhr.open(\"GET\", \"https://id.amiqus.co/api/v2/assignments?page=INTEGER_VALUE&limit=INTEGER_VALUE&sort_by=STRING_VALUE&order_by=STRING_VALUE&entity_type=case&entity_id=INTEGER_VALUE&assignee_type=ARRAY_VALUE&assignee_id=INTEGER_VALUE&expand=ARRAY_VALUE&start_date=2026-09-01T00%3A00%3A00Z&end_date=2026-09-30T23%3A59%3A59Z\");\nxhr.setRequestHeader(\"Authorization\", \"Bearer REPLACE_BEARER_TOKEN\");\n\nxhr.send(data);"
+          },
+          {
+            "lang": "Php + Http2",
+            "source": "<?php\n\n$client = new http\\Client;\n$request = new http\\Client\\Request;\n\n$request->setRequestUrl('https://id.amiqus.co/api/v2/assignments');\n$request->setRequestMethod('GET');\n$request->setQuery(new http\\QueryString([\n  'page' => 'INTEGER_VALUE',\n  'limit' => 'INTEGER_VALUE',\n  'sort_by' => 'STRING_VALUE',\n  'order_by' => 'STRING_VALUE',\n  'entity_type' => 'case',\n  'entity_id' => 'INTEGER_VALUE',\n  'assignee_type' => 'ARRAY_VALUE',\n  'assignee_id' => 'INTEGER_VALUE',\n  'expand' => 'ARRAY_VALUE',\n  'start_date' => '2026-09-01T00:00:00Z',\n  'end_date' => '2026-09-30T23:59:59Z'\n]));\n\n$request->setHeaders([\n  'Authorization' => 'Bearer REPLACE_BEARER_TOKEN'\n]);\n\n$client->enqueue($request)->send();\n$response = $client->getResponse();\n\necho $response->getBody();"
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create an assignment",
+        "description": "Assign a team member to an entity, such as a client, organisation, record or case. Creates one assignment per request.",
+        "operationId": "post-assignments",
+        "security": [
+          {
+            "personal_token": []
+          },
+          {
+            "oauth": []
+          }
+        ],
+        "tags": [
+          "Assignments"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "entity",
+                  "assignee"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "entity": {
+                    "$ref": "#/components/schemas/AssignedEntity",
+                    "description": "The entity to assign to. Must belong to your team."
+                  },
+                  "assignee": {
+                    "$ref": "#/components/schemas/AssigneeReference",
+                    "description": "The assignee. Must belong to your team."
+                  }
+                }
+              },
+              "examples": {
+                "case": {
+                  "summary": "Assign a team member to a case",
+                  "value": {
+                    "entity": {
+                      "id": 67,
+                      "type": "case"
+                    },
+                    "assignee": {
+                      "id": 89,
+                      "type": "team_member"
+                    }
+                  }
+                },
+                "record": {
+                  "summary": "Assign a team member to a client record",
+                  "value": {
+                    "entity": {
+                      "id": 8820,
+                      "type": "record"
+                    },
+                    "assignee": {
+                      "id": 187,
+                      "type": "team_member"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK (the assignment already exists)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                },
+                "example": {
+                  "object": "assignment",
+                  "id": 41211,
+                  "entity": {
+                    "id": 67,
+                    "type": "case"
+                  },
+                  "assignee": {
+                    "id": 187,
+                    "type": "team_member"
+                  },
+                  "created_at": "2026-09-24T10:12:00Z"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                },
+                "example": {
+                  "object": "assignment",
+                  "id": 41217,
+                  "entity": {
+                    "id": 67,
+                    "type": "case"
+                  },
+                  "assignee": {
+                    "id": 89,
+                    "type": "team_member"
+                  },
+                  "created_at": "2026-09-26T09:15:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/schema"
+                },
+                "examples": {
+                  "cases_not_enabled": {
+                    "summary": "Cases not enabled for the team",
+                    "value": {
+                      "entity.type": [
+                        "Cases are not enabled for this team"
+                      ]
+                    }
+                  },
+                  "entity_not_found": {
+                    "summary": "Entity not found in the team",
+                    "value": {
+                      "entity.id": [
+                        "Client 123 could not be found"
+                      ]
+                    }
+                  },
+                  "assignee_not_assignable": {
+                    "summary": "Team member can't be assigned to the entity",
+                    "value": {
+                      "assignee.id": [
+                        "Team member 45 cannot be assigned to client 123"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell + Curl",
+            "source": "curl --request POST \\\n  --url https://id.amiqus.co/api/v2/assignments \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN' \\\n  --header 'content-type: application/json' \\\n  --data '{\"entity\":{\"id\":0,\"type\":\"case\"},\"assignee\":{\"id\":0,\"type\":\"team_member\"}}'"
+          },
+          {
+            "lang": "Node + Request",
+            "source": "const request = require('request');\n\nconst options = {\n  method: 'POST',\n  url: 'https://id.amiqus.co/api/v2/assignments',\n  headers: {\n    Authorization: 'Bearer REPLACE_BEARER_TOKEN',\n    'content-type': 'application/json'\n  },\n  body: {entity: {id: 0, type: 'case'}, assignee: {id: 0, type: 'team_member'}},\n  json: true\n};\n\nrequest(options, function (error, response, body) {\n  if (error) throw new Error(error);\n\n  console.log(body);\n});\n"
+          },
+          {
+            "lang": "Javascript + Xhr",
+            "source": "const data = JSON.stringify({\n  \"entity\": {\n    \"id\": 0,\n    \"type\": \"case\"\n  },\n  \"assignee\": {\n    \"id\": 0,\n    \"type\": \"team_member\"\n  }\n});\n\nconst xhr = new XMLHttpRequest();\nxhr.withCredentials = true;\n\nxhr.addEventListener(\"readystatechange\", function () {\n  if (this.readyState === this.DONE) {\n    console.log(this.responseText);\n  }\n});\n\nxhr.open(\"POST\", \"https://id.amiqus.co/api/v2/assignments\");\nxhr.setRequestHeader(\"Authorization\", \"Bearer REPLACE_BEARER_TOKEN\");\nxhr.setRequestHeader(\"content-type\", \"application/json\");\n\nxhr.send(data);"
+          },
+          {
+            "lang": "Php + Http2",
+            "source": "<?php\n\n$client = new http\\Client;\n$request = new http\\Client\\Request;\n\n$body = new http\\Message\\Body;\n$body->append('{\"entity\":{\"id\":0,\"type\":\"case\"},\"assignee\":{\"id\":0,\"type\":\"team_member\"}}');\n\n$request->setRequestUrl('https://id.amiqus.co/api/v2/assignments');\n$request->setRequestMethod('POST');\n$request->setBody($body);\n\n$request->setHeaders([\n  'Authorization' => 'Bearer REPLACE_BEARER_TOKEN',\n  'content-type' => 'application/json'\n]);\n\n$client->enqueue($request)->send();\n$response = $client->getResponse();\n\necho $response->getBody();"
+          }
+        ]
+      }
+    },
+    "/assignments/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/resourceId",
+          "description": "Unique assignment identifier."
+        }
+      ],
+      "get": {
+        "summary": "Retrieve an assignment",
+        "description": "Retrieve an assignment, including the `entity` it's assigned to.\n",
+        "operationId": "get-assignments-id",
+        "security": [
+          {
+            "personal_token": []
+          },
+          {
+            "oauth": []
+          }
+        ],
+        "tags": [
+          "Assignments"
+        ],
+        "parameters": [
+          {
+            "name": "expand",
+            "in": "query",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "assignee"
+                ]
+              }
+            },
+            "description": "Expand `assignee` to return the full team member instead of its type and ID."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                },
+                "examples": {
+                  "default": {
+                    "summary": "Assignment",
+                    "value": {
+                      "object": "assignment",
+                      "id": 41211,
+                      "entity": {
+                        "id": 67,
+                        "type": "case"
+                      },
+                      "assignee": {
+                        "id": 187,
+                        "type": "team_member"
+                      },
+                      "created_at": "2026-09-24T10:12:00Z"
+                    }
+                  },
+                  "assignee_expanded": {
+                    "summary": "Assignee expanded",
+                    "value": {
+                      "object": "assignment",
+                      "id": 41211,
+                      "entity": {
+                        "id": 67,
+                        "type": "case"
+                      },
+                      "assignee": {
+                        "object": "team_member",
+                        "id": 187,
+                        "name": "Ross Green",
+                        "email": "ross.green@example.com",
+                        "role": "member"
+                      },
+                      "created_at": "2026-09-24T10:12:00Z"
+                    }
+                  },
+                  "no_created_at": {
+                    "summary": "Assigned before created dates were recorded",
+                    "value": {
+                      "object": "assignment",
+                      "id": 34535,
+                      "entity": {
+                        "id": 1503,
+                        "type": "client"
+                      },
+                      "assignee": {
+                        "id": 121,
+                        "type": "team_member"
+                      },
+                      "created_at": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell + Curl",
+            "source": "curl --request GET \\\n  --url 'https://id.amiqus.co/api/v2/assignments/%7Bid%7D?expand=ARRAY_VALUE' \\\n  --header 'Authorization: Bearer REPLACE_BEARER_TOKEN'"
+          },
+          {
+            "lang": "Node + Request",
+            "source": "const request = require('request');\n\nconst options = {\n  method: 'GET',\n  url: 'https://id.amiqus.co/api/v2/assignments/%7Bid%7D',\n  qs: {expand: 'ARRAY_VALUE'},\n  headers: {Authorization: 'Bearer REPLACE_BEARER_TOKEN'}\n};\n\nrequest(options, function (error, response, body) {\n  if (error) throw new Error(error);\n\n  console.log(body);\n});\n"
+          },
+          {
+            "lang": "Javascript + Xhr",
+            "source": "const data = null;\n\nconst xhr = new XMLHttpRequest();\nxhr.withCredentials = true;\n\nxhr.addEventListener(\"readystatechange\", function () {\n  if (this.readyState === this.DONE) {\n    console.log(this.responseText);\n  }\n});\n\nxhr.open(\"GET\", \"https://id.amiqus.co/api/v2/assignments/%7Bid%7D?expand=ARRAY_VALUE\");\nxhr.setRequestHeader(\"Authorization\", \"Bearer REPLACE_BEARER_TOKEN\");\n\nxhr.send(data);"
+          },
+          {
+            "lang": "Php + Http2",
+            "source": "<?php\n\n$client = new http\\Client;\n$request = new http\\Client\\Request;\n\n$request->setRequestUrl('https://id.amiqus.co/api/v2/assignments/%7Bid%7D');\n$request->setRequestMethod('GET');\n$request->setQuery(new http\\QueryString([\n  'expand' => 'ARRAY_VALUE'\n]));\n\n$request->setHeaders([\n  'Authorization' => 'Bearer REPLACE_BEARER_TOKEN'\n]);\n\n$client->enqueue($request)->send();\n$response = $client->getResponse();\n\necho $response->getBody();"
+          }
+        ]
+      }
+    },
     "/aggregates/case-status": {
       "get": {
         "summary": "Case status",
@@ -30630,6 +31412,116 @@
           }
         }
       },
+      "AssignmentEntityType": {
+        "title": "Assignment Entity Type",
+        "type": "string",
+        "enum": [
+          "case",
+          "client",
+          "record",
+          "organisation"
+        ],
+        "x-enumDescriptions": {
+          "case": "Case. _Cases may not be enabled for all teams._",
+          "client": "Client",
+          "record": "Client record",
+          "organisation": "Organisation"
+        },
+        "description": "The type of entity assigned to."
+      },
+      "AssigneeType": {
+        "title": "Assignee Type",
+        "type": "string",
+        "enum": [
+          "team_member"
+        ],
+        "x-enumDescriptions": {
+          "team_member": "Team member"
+        },
+        "description": "The type of assignee. `team_member` is currently the only assignee type."
+      },
+      "AssignedEntity": {
+        "title": "Assigned Entity",
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "description": "The entity assigned to.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Unique identifier of the entity."
+          },
+          "type": {
+            "$ref": "#/components/schemas/AssignmentEntityType"
+          }
+        }
+      },
+      "AssigneeReference": {
+        "title": "Assignee Reference",
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Unique identifier of the assignee. For a `team_member` assignee, this is the team member's user ID."
+          },
+          "type": {
+            "$ref": "#/components/schemas/AssigneeType"
+          }
+        }
+      },
+      "Assignment": {
+        "title": "Assignment",
+        "type": "object",
+        "required": [
+          "object",
+          "id",
+          "entity",
+          "assignee",
+          "created_at"
+        ],
+        "properties": {
+          "object": {
+            "type": "string",
+            "readOnly": true,
+            "const": "assignment"
+          },
+          "id": {
+            "type": "integer",
+            "readOnly": true,
+            "description": "Unique assignment identifier."
+          },
+          "entity": {
+            "$ref": "#/components/schemas/AssignedEntity"
+          },
+          "assignee": {
+            "x-expandable": true,
+            "description": "The assignee. Expand `assignee` to return the full team member.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AssigneeReference"
+              },
+              {
+                "$ref": "#/components/schemas/TeamMember"
+              }
+            ]
+          },
+          "created_at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time",
+            "readOnly": true,
+            "description": "Date and time the assignment was created.\n\n`null` for assignments created before this field was introduced.\n"
+          }
+        }
+      },
       "ClientCaseStatusAggregate": {
         "title": "Case status aggregate",
         "type": "object",
@@ -30948,6 +31840,12 @@
         "Cases",
         "Case Items",
         "Case Assignees"
+      ]
+    },
+    {
+      "name": "Assignments",
+      "tags": [
+        "Assignments"
       ]
     },
     {
